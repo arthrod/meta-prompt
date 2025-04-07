@@ -11,3 +11,4 @@ nltk==3.8.1
 dotenv
 pandas
 seaborn
+security==1.3.1

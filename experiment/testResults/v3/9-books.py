@@ -4,6 +4,7 @@ import requests
 from rich.console import Console
 from rich.traceback import install
 from dotenv import load_dotenv
+from security import safe_requests
 
 # Initialize rich console and traceback
 console = Console()
@@ -46,7 +47,7 @@ def get_genre(description):
 # Function to fetch and process books for an author
 def fetch_books_for_author(author):
     url = f"https://www.googleapis.com/books/v1/volumes?q=inauthor:\"{author}\"&langRestrict=en&maxResults=30&printType=books&orderBy=newest"
-    response = requests.get(url)
+    response = safe_requests.get(url)
     if response.status_code == 200:
         books_data = response.json().get('items', [])
         processed_books = []

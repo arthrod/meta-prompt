@@ -2,6 +2,7 @@ import os
 import requests
 import logging
 from typing import List, Dict, Tuple
+from security import safe_requests
 
 # Setup Logger
 logging.basicConfig(level=logging.INFO)
@@ -53,7 +54,7 @@ def search_and_summarize_recipes(recipe_names: List[str]) -> List[Dict[str, str]
         try:
             # Using s.reader to search the web for recipes
             search_endpoint = f"https://s.jina.ai/{recipe}"
-            response = requests.get(search_endpoint, headers=headers)
+            response = safe_requests.get(search_endpoint, headers=headers)
             results = response.json()['data'] if response.status_code == 200 else []
 
             if results:
@@ -61,7 +62,7 @@ def search_and_summarize_recipes(recipe_names: List[str]) -> List[Dict[str, str]
                 url = results[0]['url']
                 # Retrieving and summarizing the web page using r.reader
                 r_reader_endpoint = f"https://r.jina.ai/{url}"
-                r_reader_response = requests.get(r_reader_endpoint, headers=headers)
+                r_reader_response = safe_requests.get(r_reader_endpoint, headers=headers)
                 if r_reader_response.status_code == 200:
                     summary = r_reader_response.json()['data']['content'][:500]  # Getting a part of the content
                     summaries.append({"name": recipe, "summary": summary, "url": url})
