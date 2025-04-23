@@ -24,7 +24,7 @@ def search_recipes(ingredients):
         'q': query,
         'options': 'Text'
     }
-    response = requests.post(url, json=payload, headers=headers)
+    response = requests.post(url, json=payload, headers=headers, timeout=60)
     if response.status_code == 200:
         return response.json()['data']
     else:
@@ -40,7 +40,7 @@ def summarize_recipe(url):
     payload = {
         'url': url
     }
-    response = requests.post(summarizer_url, json=payload, headers=headers)
+    response = requests.post(summarizer_url, json=payload, headers=headers, timeout=60)
     if response.status_code == 200:
         return response.json()['data']['content']
     else:

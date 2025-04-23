@@ -17,7 +17,7 @@ def generate_embeddings(text_data):
         "input": text_data,
         "embedding_type": "float"
     }
-    response = requests.post(url, headers=headers, data=json.dumps(payload))
+    response = requests.post(url, headers=headers, data=json.dumps(payload), timeout=60)
     if response.status_code == 200:
         return response.json()
     else:

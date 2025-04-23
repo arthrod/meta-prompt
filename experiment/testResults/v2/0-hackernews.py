@@ -17,13 +17,13 @@ headers = {
 
 def get_hackernews_headlines():
     """Fetch headlines from HackerNews frontpage."""
-    response = requests.get("https://hacker-news.firebaseio.com/v0/topstories.json")
+    response = requests.get("https://hacker-news.firebaseio.com/v0/topstories.json", timeout=60)
     if response.status_code != 200:
         raise ConnectionError("Failed to fetch top stories from HackerNews.")
     top_stories_ids = response.json()[:10]  # Get top 10 stories for simplicity
     headlines = []
     for story_id in top_stories_ids:
-        story_response = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json")
+        story_response = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json", timeout=60)
         if story_response.status_code == 200:
             story_data = story_response.json()
             headlines.append(story_data.get("title", "No Title Found"))
@@ -35,7 +35,7 @@ def get_embeddings(texts):
         "model": "jina-embeddings-v3",
         "input": texts,
     }
-    response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=data)
+    response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=data, timeout=60)
     if response.status_code == 200:
         return [embedding["embedding"] for embedding in response.json()["data"]]
     else:

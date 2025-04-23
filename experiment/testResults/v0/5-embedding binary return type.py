@@ -20,7 +20,7 @@ payload = {
 }
 
 # Make the HTTP POST request
-response = requests.post('http://api.jina.ai/v1/embeddings', headers=headers, data=json.dumps(payload))
+response = requests.post('http://api.jina.ai/v1/embeddings', headers=headers, data=json.dumps(payload), timeout=60)
 
 # Print binary embedding
 print(response.json())

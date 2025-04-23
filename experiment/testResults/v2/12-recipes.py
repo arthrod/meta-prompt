@@ -23,7 +23,7 @@ def llm(query, model="claude-3.5-sonnet"):
     """
     try:
         payload = {"query": query, "model": model}
-        response = requests.post("https://api.jina.ai/llm", headers=headers, json=payload)
+        response = requests.post("https://api.jina.ai/llm", headers=headers, json=payload, timeout=60)
         response.raise_for_status()
         return response.json()
     except Exception as e:
@@ -35,7 +35,7 @@ def read_recipe_page(url):
     Uses the Reader API to retrieve content from the given recipe URL.
     """
     try:
-        response = requests.post('https://r.jina.ai/', headers=headers, json={"url": url})
+        response = requests.post('https://r.jina.ai/', headers=headers, json={"url": url}, timeout=60)
         response.raise_for_status()
         return response.json()
     except Exception as e:
@@ -75,7 +75,7 @@ def main():
         
         # For each recipe, search the internet for the recipe page
         search_query = f"Recipe for {recipe_name}"
-        search_response = requests.post('https://s.jina.ai/', headers=headers, json={"q": search_query})
+        search_response = requests.post('https://s.jina.ai/', headers=headers, json={"q": search_query}, timeout=60)
         if search_response.status_code == 200:
             search_data = search_response.json()
             if search_data["results"]:

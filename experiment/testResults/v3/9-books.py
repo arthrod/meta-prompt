@@ -35,7 +35,7 @@ def get_genre(description):
         "input": [ {"text": description} ],
         "labels": ["Science-fiction", "Fantasy", "Non-fiction", "Other"]
     }
-    response = requests.post("https://api.jina.ai/v1/classify", json=data, headers=headers)
+    response = requests.post("https://api.jina.ai/v1/classify", json=data, headers=headers, timeout=60)
     if response.status_code == 200:
         # Return the genre with the highest score
         return max(response.json()['data'][0]['predictions'], key=lambda x: x['score'])['label']
@@ -46,7 +46,7 @@ def get_genre(description):
 # Function to fetch and process books for an author
 def fetch_books_for_author(author):
     url = f"https://www.googleapis.com/books/v1/volumes?q=inauthor:\"{author}\"&langRestrict=en&maxResults=30&printType=books&orderBy=newest"
-    response = requests.get(url)
+    response = requests.get(url, timeout=60)
     if response.status_code == 200:
         books_data = response.json().get('items', [])
         processed_books = []
@@ -63,7 +63,7 @@ def fetch_books_for_author(author):
                 "model": "jina-clip-v1",
                 "input": [{"text": description}]
             }
-            embedding_response = requests.post("https://api.jina.ai/v1/embeddings", json=embedding_data, headers=headers)
+            embedding_response = requests.post("https://api.jina.ai/v1/embeddings", json=embedding_data, headers=headers, timeout=60)
             if embedding_response.status_code == 200:
                 embedding = embedding_response.json()['data'][0]['embedding']
                 console.log(f"Embedding generated for {title}")

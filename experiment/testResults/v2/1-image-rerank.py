@@ -16,7 +16,7 @@ def classify_images(images, labels):
     }
 
     try:
-        response = requests.post(url, json=data, headers=headers)
+        response = requests.post(url, json=data, headers=headers, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.HTTPError as err:

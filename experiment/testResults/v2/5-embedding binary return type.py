@@ -14,7 +14,7 @@ def generate_embedding(input_text, return_type="binary"):
         "embedding_type": return_type
     }
     try:
-        response = requests.post(url, json=payload, headers=headers)
+        response = requests.post(url, json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.HTTPError as errh:

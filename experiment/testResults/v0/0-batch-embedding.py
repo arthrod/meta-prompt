@@ -19,8 +19,8 @@ response = requests.post(
         "input": texts,
         "embedding_type": "float",
         "task": "retrieval.query"
-    }
-)
+    }, 
+timeout=60)
 
 if response.status_code == 200:
     embeddings = response.json()["data"]

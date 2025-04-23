@@ -16,7 +16,7 @@ def check_statement_validity(statement):
         "statement": statement
     }
     
-    response = requests.post(grounding_api_url, headers=headers, json=data)
+    response = requests.post(grounding_api_url, headers=headers, json=data, timeout=60)
     if response.status_code == 200:
         result = response.json()
         if result["status"] == "success":

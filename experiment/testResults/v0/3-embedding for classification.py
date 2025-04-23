@@ -19,7 +19,7 @@ data = {
 }
 
 # Making the POST request to the embeddings API
-response = requests.post('http://api.jina.ai/v1/embeddings', headers=headers, json=data)
+response = requests.post('http://api.jina.ai/v1/embeddings', headers=headers, json=data, timeout=60)
 
 # Checking the response
 if response.status_code == 200:

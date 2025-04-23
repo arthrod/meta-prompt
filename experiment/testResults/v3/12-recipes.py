@@ -34,7 +34,7 @@ def brainstorm_recipes(ingredients: List[str]) -> List[str]:
     """
     query = f"Provide recipe names using these ingredients: {', '.join(ingredients)}."
     data = {"prompt": query, "temperature": 0.7, "max_tokens": 150, "model": "claude-3.5-sonnet"}
-    response = requests.post("https://api.jina.ai/v1/generate", json=data, headers=headers)
+    response = requests.post("https://api.jina.ai/v1/generate", json=data, headers=headers, timeout=60)
     
     if response.status_code == 200:
         recipes = response.json()['choices'][0]['text'].splitlines()
@@ -53,7 +53,7 @@ def search_and_summarize_recipes(recipe_names: List[str]) -> List[Dict[str, str]
         try:
             # Using s.reader to search the web for recipes
             search_endpoint = f"https://s.jina.ai/{recipe}"
-            response = requests.get(search_endpoint, headers=headers)
+            response = requests.get(search_endpoint, headers=headers, timeout=60)
             results = response.json()['data'] if response.status_code == 200 else []
 
             if results:
@@ -61,7 +61,7 @@ def search_and_summarize_recipes(recipe_names: List[str]) -> List[Dict[str, str]
                 url = results[0]['url']
                 # Retrieving and summarizing the web page using r.reader
                 r_reader_endpoint = f"https://r.jina.ai/{url}"
-                r_reader_response = requests.get(r_reader_endpoint, headers=headers)
+                r_reader_response = requests.get(r_reader_endpoint, headers=headers, timeout=60)
                 if r_reader_response.status_code == 200:
                     summary = r_reader_response.json()['data']['content'][:500]  # Getting a part of the content
                     summaries.append({"name": recipe, "summary": summary, "url": url})

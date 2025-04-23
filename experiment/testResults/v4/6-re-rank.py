@@ -16,7 +16,7 @@ def rerank_documents(query, documents):
         "documents": documents
     }
 
-    response = requests.post(url, json=data, headers=headers)
+    response = requests.post(url, json=data, headers=headers, timeout=60)
     if response.status_code == 200:
         return response.json()["results"]
     else:

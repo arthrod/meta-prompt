@@ -21,8 +21,8 @@ def get_embeddings(descriptions):
     }
 
     response = requests.post(
-        "https://api.jina.ai/v1/embeddings", headers=headers, json=data
-    )
+        "https://api.jina.ai/v1/embeddings", headers=headers, json=data, 
+    timeout=60)
     
     if response.status_code == 200:
         return response.json()['data']
@@ -44,8 +44,8 @@ def classify_genres(descriptions):
     }
 
     response = requests.post(
-        "https://api.jina.ai/v1/classify", headers=headers, json=data
-    )
+        "https://api.jina.ai/v1/classify", headers=headers, json=data, 
+    timeout=60)
     
     if response.status_code == 200:
         return [item['prediction'] for item in response.json()['data']]
@@ -60,7 +60,7 @@ def search_books(authors):
     for author in authors:
         # API Request
         url = f"https://www.googleapis.com/books/v1/volumes?q=inauthor:%22{author}%22&langRestrict=en&maxResults=40&printType=books&orderBy=newest"
-        response = requests.get(url)
+        response = requests.get(url, timeout=60)
         if response.status_code == 200:
             items = response.json().get('items', [])
             descriptions = []
@@ -143,7 +143,7 @@ def rerank_books(query, documents):
         "return_documents": True,
     }
 
-    response = requests.post("https://api.jina.ai/v1/rerank", headers=headers, json=data)
+    response = requests.post("https://api.jina.ai/v1/rerank", headers=headers, json=data, timeout=60)
 
     if response.status_code == 200:
         return response.json()['results']

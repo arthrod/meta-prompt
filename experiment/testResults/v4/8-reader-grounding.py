@@ -21,7 +21,7 @@ def fetch_embedding(data, output_dim=None):
     }
     if output_dim is not None:
         body["dimensions"] = output_dim
-    response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=body)
+    response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=body, timeout=60)
     if response.status_code == 200:
         return np.array([res["embedding"] for res in response.json()["data"]])
     else:

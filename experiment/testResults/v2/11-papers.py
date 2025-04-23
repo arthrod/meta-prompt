@@ -27,7 +27,7 @@ def search_papers():
     }
     
     try:
-        response = requests.post(search_url, json=search_payload, headers=headers)
+        response = requests.post(search_url, json=search_payload, headers=headers, timeout=60)
         response.raise_for_status()
         papers = response.json()['data'][:3]  # Get the top 3 results
         console.log(f"[green]Found {len(papers)} papers related to 'embeddings'")
@@ -45,7 +45,7 @@ def scrape_paper(url):
     }
     
     try:
-        response = requests.post(reader_url, json=reader_payload, headers=headers)
+        response = requests.post(reader_url, json=reader_payload, headers=headers, timeout=60)
         response.raise_for_status()
         data = response.json()['data']
         console.log(f"[green]Scraped paper: {data['title']}")
@@ -63,7 +63,7 @@ def segment_text(text):
     }
     
     try:
-        response = requests.post(segment_url, json=segment_payload, headers=headers)
+        response = requests.post(segment_url, json=segment_payload, headers=headers, timeout=60)
         response.raise_for_status()
         chunks = response.json()['chunks']
         console.log(f"[green]Segmented text into {len(chunks)} chunks")
@@ -82,7 +82,7 @@ def generate_embeddings(chunks):
     }
     
     try:
-        response = requests.post(embeddings_url, json=embeddings_payload, headers=headers)
+        response = requests.post(embeddings_url, json=embeddings_payload, headers=headers, timeout=60)
         response.raise_for_status()
         embeddings = response.json()['data']
         console.log("[green]Generated embeddings for text segments")

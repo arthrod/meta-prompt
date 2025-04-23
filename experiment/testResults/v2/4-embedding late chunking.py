@@ -19,7 +19,7 @@ def generate_embeddings(input_text, late_chunking=True):
     }
     
     try:
-        response = requests.post("https://api.jina.ai/v1/embeddings", json=payload, headers=headers)
+        response = requests.post("https://api.jina.ai/v1/embeddings", json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         embedding = response.json()["data"][0]["embedding"]
         return embedding

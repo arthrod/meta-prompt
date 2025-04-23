@@ -20,7 +20,7 @@ data = {
 }
 
 # Send the request to the g.reader API endpoint
-response = requests.post("https://g.jina.ai", json=data, headers=headers)
+response = requests.post("https://g.jina.ai", json=data, headers=headers, timeout=60)
 
 if response.status_code == 200:
     # Parse the JSON response

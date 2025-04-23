@@ -15,7 +15,7 @@ data = {
     "input": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 }
 
-response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, data=json.dumps(data))
+response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, data=json.dumps(data), timeout=60)
 
 if response.status_code == 200:
     embeddings = response.json()['data']

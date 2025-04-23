@@ -8,12 +8,12 @@ import umap
 API_KEY = os.getenv("JINA_API_KEY")
 
 # Fetching data from HACKERNEWS
-response = requests.get("https://hacker-news.firebaseio.com/v0/topstories.json?print=pretty")
+response = requests.get("https://hacker-news.firebaseio.com/v0/topstories.json?print=pretty", timeout=60)
 top_stories_ids = response.json()[:10]  # Getting top 10 stories for example
 titles = []
 
 for story_id in top_stories_ids:
-    story_response = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty")
+    story_response = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty", timeout=60)
     story_data = story_response.json()
     titles.append(story_data["title"])
 
@@ -29,7 +29,7 @@ data = {
 }
 
 # Getting embeddings
-embed_response = requests.post("http://api.jina.ai/v1/embeddings", headers=headers, json=data)
+embed_response = requests.post("http://api.jina.ai/v1/embeddings", headers=headers, json=data, timeout=60)
 embeddings = np.array([item["embedding"] for item in embed_response.json()["data"]])
 
 # Reduction with UMAP

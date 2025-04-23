@@ -22,7 +22,7 @@ payload = {
 }
 
 # Make the request
-response = requests.post(url, json=payload, headers=headers)
+response = requests.post(url, json=payload, headers=headers, timeout=60)
 
 # Check response
 if response.status_code == 200:

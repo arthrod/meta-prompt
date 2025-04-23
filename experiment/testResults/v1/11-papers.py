@@ -31,7 +31,7 @@ def search_papers(search_term):
     }
     
     try:
-        response = requests.post(url, json=payload, headers=headers)
+        response = requests.post(url, json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         papers = response.json()["data"][:3]  # Get the top 3 papers
         logger.info("Successfully found papers based on the term.")
@@ -49,7 +49,7 @@ def read_content(url):
     }
     
     try:
-        response = requests.post(read_url, json=payload, headers=headers)
+        response = requests.post(read_url, json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         content = response.json()["data"]["content"]
         logger.info("Successfully read the paper content.")
@@ -69,7 +69,7 @@ def generate_embeddings(text_segments, task_type="retrieval.passage"):
     }
     
     try:
-        response = requests.post(url, json=payload, headers=headers)
+        response = requests.post(url, json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         embeddings = response.json()["data"]
         logger.info("Successfully generated embeddings.")

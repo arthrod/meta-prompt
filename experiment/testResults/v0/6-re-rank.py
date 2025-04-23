@@ -15,8 +15,8 @@ embedding_input = {
 embedding_response = requests.post(
     "http://api.jina.ai/v1/embeddings",
     headers={"Authorization": f"Bearer {jina_api_key}", "Content-Type": "application/json"},
-    json=embedding_input
-)
+    json=embedding_input, 
+timeout=60)
 
 # Check if embedding request was successful
 if embedding_response.status_code == 200:
@@ -35,8 +35,8 @@ if embedding_response.status_code == 200:
     reranker_response = requests.post(
         "http://api.jina.ai/v1/rerank",
         headers={"Authorization": f"Bearer {jina_api_key}", "Content-Type": "application/json"},
-        json=reranker_input
-    )
+        json=reranker_input, 
+    timeout=60)
 
     # Process reranker response
     if reranker_response.status_code == 200:

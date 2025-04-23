@@ -10,7 +10,7 @@ def verify_statement(statement):
     headers = {**AUTH_HEADER, "Content-Type": "application/json"}
     data = {"statement": statement}
     try:
-        response = requests.post(url, json=data, headers=headers)
+        response = requests.post(url, json=data, headers=headers, timeout=60)
         response.raise_for_status()
         data = response.json()
         return data

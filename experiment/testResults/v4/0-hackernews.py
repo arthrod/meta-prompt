@@ -15,12 +15,12 @@ headers = {
 
 def get_hn_frontpage_sentences():
     url = "https://hacker-news.firebaseio.com/v0/topstories.json"
-    top_stories = requests.get(url).json()[:10]  # Limiting to top 10 stories for brevity
+    top_stories = requests.get(url, timeout=60).json()[:10]  # Limiting to top 10 stories for brevity
     sentences = []
 
     for story_id in top_stories:
         story_url = f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json"
-        story_data = requests.get(story_url).json()
+        story_data = requests.get(story_url, timeout=60).json()
         sentences.append(story_data["title"])  # Assuming we're only interested in titles
     
     return sentences
@@ -31,7 +31,7 @@ def get_embeddings(texts):
         "model": "jina-clip-v1",
         "input": texts,
     }
-    response = requests.post(embeddings_api_url, headers=headers, json=data).json()
+    response = requests.post(embeddings_api_url, headers=headers, json=data, timeout=60).json()
     embeddings = [item["embedding"] for item in response["data"]]
     return embeddings
 

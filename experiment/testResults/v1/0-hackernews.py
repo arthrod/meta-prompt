@@ -9,11 +9,11 @@ load_dotenv()
 JINA_API_KEY = os.getenv('JINA_API_KEY')
 
 def get_hackernews_headlines():
-    response = requests.get('https://hacker-news.firebaseio.com/v0/topstories.json?print=pretty')
+    response = requests.get('https://hacker-news.firebaseio.com/v0/topstories.json?print=pretty', timeout=60)
     top_stories_ids = response.json()
     headlines = []
     for story_id in top_stories_ids[:30]:  # Limit to top 30 stories for brevity
-        story_response = requests.get(f'https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty')
+        story_response = requests.get(f'https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty', timeout=60)
         story_data = story_response.json()
         headlines.append(story_data['title'])
     return headlines
@@ -26,7 +26,7 @@ def embed_texts(texts):
         'model': 'jina-embeddings-v3',
         'input': texts,
     }
-    response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, json=data)
+    response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, json=data, timeout=60)
     embeddings = response.json()
     return [item['embedding_vector'] for item in embeddings['data']]
 

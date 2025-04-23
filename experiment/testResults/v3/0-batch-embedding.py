@@ -30,7 +30,7 @@ data = {
 }
 
 # Sending the POST request to the Jina Embeddings API
-response = requests.post(endpoint, json=data, headers=headers)
+response = requests.post(endpoint, json=data, headers=headers, timeout=60)
 
 # Checking if the request was successful
 if response.status_code == 200:

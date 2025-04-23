@@ -18,8 +18,8 @@ def segment_and_index():
     for url in urls:
         response = requests.get(
             f"https://r.jina.ai/{url}",
-            headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"}
-        )
+            headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"}, 
+        timeout=60)
         data = response.json()
         content = data.get("data", {}).get("content", "")
         segments += [content]
@@ -33,8 +33,8 @@ def segment_and_index():
     for page in wiki_subpages:
         response = requests.get(
             f"https://r.jina.ai/https://github.com/jeff-dh/SolidPython/wiki/{page}",
-            headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"}
-        )
+            headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"}, 
+        timeout=60)
         data = response.json()
         content = data.get("data", {}).get("content", "")
         segments += [content]
@@ -66,7 +66,7 @@ def answer_question():
         "input": [{"text": question}] + [{"text": segment} for segment in segments],
     }
 
-    embeddings_response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=data)
+    embeddings_response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=data, timeout=60)
     embeddings = embeddings_response.json().get("data", [])
 
     # Using embeddings to find top 3 segments relevant to the question
@@ -87,8 +87,8 @@ def answer_question():
     llm_response = requests.post(
         "https://api.jina.ai/v1/llm",
         headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"},
-        json={"prompt": command, "model": "claude-3.5-sonnet"}
-    )
+        json={"prompt": command, "model": "claude-3.5-sonnet"}, 
+    timeout=60)
 
     answer = llm_response.json().get("choices", [{}])[0].get("message", "No answer generated.")
     return {"answer": answer}

@@ -15,7 +15,7 @@ def embed(texts):
             'model': 'jina-embeddings-v3',
             'input': texts
         }
-        response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, json=data)
+        response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, json=data, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as e:
@@ -33,7 +33,7 @@ def rerank(query, documents):
             'query': query,
             'documents': documents
         }
-        response = requests.post('https://api.jina.ai/v1/rerank', headers=headers, json=data)
+        response = requests.post('https://api.jina.ai/v1/rerank', headers=headers, json=data, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as e:
@@ -51,7 +51,7 @@ def classify(images, labels):
             'input': [{'image': image} for image in images],
             'labels': labels
         }
-        response = requests.post('https://api.jina.ai/v1/classify', headers=headers, json=data)
+        response = requests.post('https://api.jina.ai/v1/classify', headers=headers, json=data, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as e:
@@ -69,7 +69,7 @@ def read(url):
             'url': url,
             'options': 'Default'
         }
-        response = requests.post('https://r.jina.ai/', headers=headers, json=data)
+        response = requests.post('https://r.jina.ai/', headers=headers, json=data, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.RequestException as e:

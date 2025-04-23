@@ -14,7 +14,7 @@ def embed_texts(texts, model="jina-embeddings-v3"):
         "input": texts
     }
     try:
-        response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, data=json.dumps(payload))
+        response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, data=json.dumps(payload), timeout=60)
         if response.status_code == 200:
             return response.json()["data"]
         else:

@@ -16,7 +16,7 @@ def rerank_documents(query, documents):
         "return_documents": True,
     }
     try:
-        response = requests.post(url, json=payload, headers=headers)
+        response = requests.post(url, json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         return response.json()["results"]
     except requests.exceptions.RequestException as e:

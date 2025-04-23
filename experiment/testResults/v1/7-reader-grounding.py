@@ -22,7 +22,7 @@ def read_bbc_content(url):
     }
     
     try:
-        response = requests.post(reader_api_url, headers=headers, json=payload)
+        response = requests.post(reader_api_url, headers=headers, json=payload, timeout=60)
         response.raise_for_status()
         data = response.json()
         return data.get("data", {}).get("content", "")
@@ -43,7 +43,7 @@ def check_statement_validity(statement, content):
     }
     
     try:
-        response = requests.post(embeddings_api_url, headers=headers, json=payload)
+        response = requests.post(embeddings_api_url, headers=headers, json=payload, timeout=60)
         response.raise_for_status()
         embeddings = response.json().get("data", [])
         # Here a more sophisticated similarity check could be performed
