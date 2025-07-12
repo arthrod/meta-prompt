@@ -3,6 +3,7 @@ import requests
 import matplotlib.pyplot as plt
 import umap
 import numpy as np
+from security import safe_requests
 
 # Get your Jina AI API key for free: https://jina.ai/?sui=apikey
 JINA_API_KEY = os.getenv("JINA_API_KEY")
@@ -15,12 +16,12 @@ headers = {
 
 def get_hn_frontpage_sentences():
     url = "https://hacker-news.firebaseio.com/v0/topstories.json"
-    top_stories = requests.get(url).json()[:10]  # Limiting to top 10 stories for brevity
+    top_stories = safe_requests.get(url).json()[:10]  # Limiting to top 10 stories for brevity
     sentences = []
 
     for story_id in top_stories:
         story_url = f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json"
-        story_data = requests.get(story_url).json()
+        story_data = safe_requests.get(story_url).json()
         sentences.append(story_data["title"])  # Assuming we're only interested in titles
     
     return sentences

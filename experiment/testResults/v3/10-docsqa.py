@@ -2,6 +2,7 @@ import os
 import requests
 import json
 from flask import Flask, request
+from security import safe_requests
 
 app = Flask(__name__)
 
@@ -16,7 +17,7 @@ def segment_and_index():
 
     segments = []
     for url in urls:
-        response = requests.get(
+        response = safe_requests.get(
             f"https://r.jina.ai/{url}",
             headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"}
         )
@@ -31,7 +32,7 @@ def segment_and_index():
         "Contributing",
     ]
     for page in wiki_subpages:
-        response = requests.get(
+        response = safe_requests.get(
             f"https://r.jina.ai/https://github.com/jeff-dh/SolidPython/wiki/{page}",
             headers={"Authorization": f"Bearer {JINA_API_KEY}", "Accept": "application/json"}
         )

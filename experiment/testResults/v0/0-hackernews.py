@@ -3,6 +3,7 @@ import requests
 import numpy as np
 import matplotlib.pyplot as plt
 import umap
+from security import safe_requests
 
 # Environment variable for API key
 API_KEY = os.getenv("JINA_API_KEY")
@@ -13,7 +14,7 @@ top_stories_ids = response.json()[:10]  # Getting top 10 stories for example
 titles = []
 
 for story_id in top_stories_ids:
-    story_response = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty")
+    story_response = safe_requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty")
     story_data = story_response.json()
     titles.append(story_data["title"])
 

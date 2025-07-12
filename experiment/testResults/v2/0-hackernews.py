@@ -4,6 +4,7 @@ import numpy as np
 import umap
 import matplotlib.pyplot as plt
 from sklearn.feature_extraction.text import CountVectorizer
+from security import safe_requests
 
 # Load API Key from environment
 JINA_API_KEY = os.getenv("JINA_API_KEY")
@@ -23,7 +24,7 @@ def get_hackernews_headlines():
     top_stories_ids = response.json()[:10]  # Get top 10 stories for simplicity
     headlines = []
     for story_id in top_stories_ids:
-        story_response = requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json")
+        story_response = safe_requests.get(f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json")
         if story_response.status_code == 200:
             story_data = story_response.json()
             headlines.append(story_data.get("title", "No Title Found"))

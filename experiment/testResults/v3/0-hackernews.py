@@ -4,6 +4,7 @@ import numpy as np
 import umap
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
+from security import safe_requests
 
 # Authentication token from environment variable
 JINA_API_KEY = os.getenv("JINA_API_KEY")
@@ -19,7 +20,7 @@ search_endpoint = "https://s.jina.ai"
 search_params = {
     "q": "site:ycombinator.com HN frontpage",
 }
-search_response = requests.get(search_endpoint, headers=headers, params=search_params)
+search_response = safe_requests.get(search_endpoint, headers=headers, params=search_params)
 search_data = search_response.json()
 
 # Extract sentences from search results

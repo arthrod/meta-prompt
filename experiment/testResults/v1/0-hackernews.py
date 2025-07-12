@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import umap
 import numpy as np
 from dotenv import load_dotenv
+from security import safe_requests
 
 load_dotenv()
 JINA_API_KEY = os.getenv('JINA_API_KEY')
@@ -13,7 +14,7 @@ def get_hackernews_headlines():
     top_stories_ids = response.json()
     headlines = []
     for story_id in top_stories_ids[:30]:  # Limit to top 30 stories for brevity
-        story_response = requests.get(f'https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty')
+        story_response = safe_requests.get(f'https://hacker-news.firebaseio.com/v0/item/{story_id}.json?print=pretty')
         story_data = story_response.json()
         headlines.append(story_data['title'])
     return headlines

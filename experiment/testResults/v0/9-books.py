@@ -2,6 +2,7 @@ import os
 import requests
 from rich import console
 from rich.console import Console
+from security import safe_requests
 
 console = Console()
 
@@ -60,7 +61,7 @@ def search_books(authors):
     for author in authors:
         # API Request
         url = f"https://www.googleapis.com/books/v1/volumes?q=inauthor:%22{author}%22&langRestrict=en&maxResults=40&printType=books&orderBy=newest"
-        response = requests.get(url)
+        response = safe_requests.get(url)
         if response.status_code == 200:
             items = response.json().get('items', [])
             descriptions = []
