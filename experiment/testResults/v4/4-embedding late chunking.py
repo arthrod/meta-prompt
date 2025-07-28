@@ -15,7 +15,7 @@ def generate_embedding(input_text):
         "input": [input_text],
         "late_chunking": True
     }
-    response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=payload)
+    response = requests.post("https://api.jina.ai/v1/embeddings", headers=headers, json=payload, timeout=60)
     if response.status_code == 200:
         return response.json()
     else:

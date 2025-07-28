@@ -33,7 +33,7 @@ def embed_data(data_points, dimensions=2, task='separation'):
         "task": task,
         "dimensions": dimensions,
     }
-    response = requests.post(embeddings_url, headers=headers, json=payload)
+    response = requests.post(embeddings_url, headers=headers, json=payload, timeout=60)
     if response.status_code == 200:
         embeddings = response.json()['data']
         return [embedding['embedding'] for embedding in embeddings]

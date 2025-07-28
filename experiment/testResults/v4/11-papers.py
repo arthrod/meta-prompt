@@ -19,7 +19,7 @@ def search_papers(term="embeddings", max_results=3):
         "options": "Text"
     }
     try:
-        response = requests.post(search_url, json=body, headers=HEADERS)
+        response = requests.post(search_url, json=body, headers=HEADERS, timeout=60)
         response.raise_for_status()
         data = response.json().get("data", [])[:max_results]
         papers = [{"title": item["title"], "url": item["url"]} for item in data]
@@ -34,7 +34,7 @@ def scrape_paper(paper):
         "url": paper["url"]
     }
     try:
-        response = requests.post(reader_url, json=body, headers=HEADERS)
+        response = requests.post(reader_url, json=body, headers=HEADERS, timeout=60)
         response.raise_for_status()
         data = response.json()["data"]
         return {"title": data["title"], "content": data["content"]}
@@ -49,7 +49,7 @@ def segment_content(content):
         "return_chunks": True
     }
     try:
-        response = requests.post(segment_url, json=body, headers=HEADERS)
+        response = requests.post(segment_url, json=body, headers=HEADERS, timeout=60)
         response.raise_for_status()
         data = response.json()
         return data.get("chunks")
@@ -65,7 +65,7 @@ def generate_embeddings(segments):
         "task": "retrieval.passage"
     }
     try:
-        response = requests.post(embeddings_url, json=body, headers=HEADERS)
+        response = requests.post(embeddings_url, json=body, headers=HEADERS, timeout=60)
         response.raise_for_status()
         embeds = response.json().get("data", [])
         return [embed for embed in embeds]
@@ -82,7 +82,7 @@ def search_within_papers(query, papers_embeddings):
     }
     matching_passages = []
     try:
-        query_embed_response = requests.post(embeddings_url, json=body, headers=HEADERS)
+        query_embed_response = requests.post(embeddings_url, json=body, headers=HEADERS, timeout=60)
         query_embed_response.raise_for_status()
         query_embed = query_embed_response.json().get("data", [])[0]["embedding"]
 

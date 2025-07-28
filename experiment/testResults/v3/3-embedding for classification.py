@@ -21,7 +21,7 @@ data = {
 }
 
 # Make the POST request to get embeddings
-response = requests.post(endpoint, headers=headers, json=data)
+response = requests.post(endpoint, headers=headers, json=data, timeout=60)
 
 # Parse the response JSON and access the embeddings
 embeddings = response.json().get("data", [])[0]["embedding"] if response.status_code == 200 else []

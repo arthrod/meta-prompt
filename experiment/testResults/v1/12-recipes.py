@@ -22,8 +22,8 @@ def search(query):
         response = requests.post(
             'https://s.jina.ai/',
             headers=API_HEADERS,
-            json={"q": query, "options": "Default"}
-        )
+            json={"q": query, "options": "Default"}, 
+        timeout=60)
         response.raise_for_status()
         search_results = response.json()["data"]
         logging.info("Web search successful.")
@@ -38,8 +38,8 @@ def summarize(url):
         response = requests.post(
             'https://r.jina.ai/',
             headers={**API_HEADERS, "X-No-Cache": "true"},
-            json={"url": url}
-        )
+            json={"url": url}, 
+        timeout=60)
         response.raise_for_status()
         content = response.json()["data"]["content"]
         logging.info("Webpage summarization successful.")

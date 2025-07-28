@@ -13,7 +13,7 @@ def extract_save_data():
     all_data = []
     
     for url in urls:
-        response = requests.post("https://r.jina.ai/", headers=HEADERS, json={"url": url, "respondWith": "text"})
+        response = requests.post("https://r.jina.ai/", headers=HEADERS, json={"url": url, "respondWith": "text"}, timeout=60)
         if response.status_code == 200:
             data = response.json()["data"]
             all_data.append(data)
@@ -33,8 +33,8 @@ def answer_question(question):
     embed_response = requests.post(
         "http://api.jina.ai/v1/embeddings",
         headers={"Authorization": f"Bearer {JINA_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "jina-embeddings-v3", "input": [question], "task": "retrieval.query"}
-    )
+        json={"model": "jina-embeddings-v3", "input": [question], "task": "retrieval.query"}, 
+    timeout=60)
     question_vector = embed_response.json()["data"][0]["embedding"]
     
     # Embed data paragraphs
@@ -42,8 +42,8 @@ def answer_question(question):
     embed_response = requests.post(
         "http://api.jina.ai/v1/embeddings",
         headers={"Authorization": f"Bearer {JINA_API_KEY}", "Content-Type": "application/json"},
-        json={"model": "jina-embeddings-v3", "input": paragraphs, "task": "retrieval.passage"}
-    )
+        json={"model": "jina-embeddings-v3", "input": paragraphs, "task": "retrieval.passage"}, 
+    timeout=60)
     para_vectors = [x["embedding"] for x in embed_response.json()["data"]]
     
     # Find top 3 paragraphs
@@ -58,8 +58,8 @@ def answer_question(question):
     llm_response = requests.post(
         "http://llm.jina.ai/v1/predict",
         headers={"Authorization": f"Bearer {JINA_API_KEY}", "Content-Type": "application/json"},
-        json={"prompt": prompt, "model": "claude-3.5-sonnet"}
-    )
+        json={"prompt": prompt, "model": "claude-3.5-sonnet"}, 
+    timeout=60)
     
     # Print LLM response
     if llm_response.status_code == 200:

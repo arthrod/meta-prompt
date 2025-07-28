@@ -34,13 +34,13 @@ data_1024d = {
 }
 
 # Embedding API request for 2D
-response_2d = requests.post("http://api.jina.ai/v1/embeddings", headers=headers, json=data_2d).json()
+response_2d = requests.post("http://api.jina.ai/v1/embeddings", headers=headers, json=data_2d, timeout=60).json()
 
 # Extract embeddings and labels
 embeddings_2d = [d['embedding'] for d in response_2d['data']]
 
 # Embedding API request for 1024D
-response_1024d = requests.post("http://api.jina.ai/v1/embeddings", headers=headers, json=data_1024d).json()
+response_1024d = requests.post("http://api.jina.ai/v1/embeddings", headers=headers, json=data_1024d, timeout=60).json()
 embeddings_1024d = [d['embedding'] for d in response_1024d['data']]
 
 # Reduce 1024D to 2D using UMAP

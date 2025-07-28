@@ -15,7 +15,7 @@ data = {
     "input": [{"text": str(i)} for i in range(1, 101)]
 }
 
-response = requests.post(endpoint, json=data, headers=headers)
+response = requests.post(endpoint, json=data, headers=headers, timeout=60)
 embeddings = response.json()
 
 print(json.dumps(embeddings, indent=2))

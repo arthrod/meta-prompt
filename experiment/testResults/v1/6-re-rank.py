@@ -15,7 +15,7 @@ def get_embeddings(texts):
         "model": "jina-embeddings-v3",
         "input": texts,
     }
-    response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, data=json.dumps(data))
+    response = requests.post('https://api.jina.ai/v1/embeddings', headers=headers, data=json.dumps(data), timeout=60)
     try:
         embeddings = response.json()
         return embeddings['data']
@@ -34,7 +34,7 @@ def rerank_documents(query, documents):
         "query": query,
         "documents": documents,
     }
-    response = requests.post('https://api.jina.ai/v1/rerank', headers=headers, data=json.dumps(data))
+    response = requests.post('https://api.jina.ai/v1/rerank', headers=headers, data=json.dumps(data), timeout=60)
     try:
         reranked_docs = response.json()
         return reranked_docs['results']

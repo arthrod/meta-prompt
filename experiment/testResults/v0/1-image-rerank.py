@@ -16,5 +16,5 @@ data = {
     "dimensions": 768,
 }
 
-response = requests.post('http://api.jina.ai/v1/embeddings', headers=headers, json=data)
+response = requests.post('http://api.jina.ai/v1/embeddings', headers=headers, json=data, timeout=60)
 print(response.json())

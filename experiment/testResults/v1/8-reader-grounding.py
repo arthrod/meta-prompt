@@ -22,7 +22,7 @@ def get_embeddings(data, output_dim):
     response = requests.post("https://api.jina.ai/v1/embeddings",
                              json={"model": "jina-embeddings-v3", "input": data, "task": "separation",
                                    "dimensions": output_dim},
-                             headers=headers)
+                             headers=headers, timeout=60)
     if response.status_code == 200:
         return [datum['embedding_vector'] for datum in response.json()['data']]
     else:

@@ -29,7 +29,7 @@ data = {
 endpoint = "https://api.jina.ai/v1/rerank"
 
 # Make the request to the re-ranker API
-response = requests.post(endpoint, headers=headers, json=data)
+response = requests.post(endpoint, headers=headers, json=data, timeout=60)
 
 # Print the re-ranked results
 if response.status_code == 200:

@@ -26,7 +26,7 @@ data = {
 }
 
 # Make the POST request
-response = requests.post(url, json=data, headers=headers)
+response = requests.post(url, json=data, headers=headers, timeout=60)
 
 # Print the response
 print(response.json())

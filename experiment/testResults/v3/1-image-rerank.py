@@ -21,7 +21,7 @@ def classify_images(image_urls, labels=None):
     if labels:
         data["labels"] = labels
 
-    response = requests.post(endpoint, headers=headers, json=data)
+    response = requests.post(endpoint, headers=headers, json=data, timeout=60)
     if response.status_code == 200:
         return response.json()
     else:

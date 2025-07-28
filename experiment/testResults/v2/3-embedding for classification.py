@@ -12,7 +12,7 @@ def generate_embedding(input_text, task="classification"):
         "input": [input_text],
         "task": task
     }
-    response = requests.post("https://api.jina.ai/v1/embeddings", json=payload, headers=headers)
+    response = requests.post("https://api.jina.ai/v1/embeddings", json=payload, headers=headers, timeout=60)
     if response.status_code == 200:
         return response.json()["data"][0]["embedding"]
     else:

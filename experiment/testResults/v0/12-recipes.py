@@ -16,8 +16,8 @@ def get_recipes(ingredients):
     response = requests.post(
         "https://s.jina.ai/",
         headers=HEADERS,
-        json={"q": query, "count": 5, "respondWith": "json"}
-    )
+        json={"q": query, "count": 5, "respondWith": "json"}, 
+    timeout=60)
     if response.status_code != 200:
         logging.error(f"Failed to search for recipes: {response.text}")
         return []
@@ -35,8 +35,8 @@ def recipe_summaries(recipes):
         response = requests.post(
             "https://r.jina.ai/",
             headers=HEADERS,
-            json={"url": recipe["link"], "respondWith": "json"}
-        )
+            json={"url": recipe["link"], "respondWith": "json"}, 
+        timeout=60)
         if response.status_code != 200:
             logging.error(f"Failed to fetch recipe summary for {recipe['name']}: {response.text}")
             continue
@@ -56,8 +56,8 @@ def rerank_by_healthiness(summaries):
     response = requests.post(
         "https://api.jina.ai/v1/rerank",
         headers=HEADERS,
-        json={"model": "jina-reranker-v2-base-multilingual", "query": rerank_query, "documents": documents, "top_n": len(documents), "return_documents": True}
-    )
+        json={"model": "jina-reranker-v2-base-multilingual", "query": rerank_query, "documents": documents, "top_n": len(documents), "return_documents": True}, 
+    timeout=60)
     
     if response.status_code != 200:
         logging.error(f"Failed to rerank recipes: {response.text}")

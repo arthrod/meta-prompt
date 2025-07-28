@@ -23,7 +23,7 @@ def classify_images(image_paths, labels):
             "labels": labels
         }
 
-        response = requests.post(url, json=body, headers=headers)
+        response = requests.post(url, json=body, headers=headers, timeout=60)
 
         if response.status_code == 200:
             predictions.append(response.json()['data'][0]['prediction'])

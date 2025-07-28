@@ -15,8 +15,8 @@ def read(url):
         response = requests.post(
             "https://r.jina.ai/",
             headers=HEADERS,
-            json={"url": url}
-        )
+            json={"url": url}, 
+        timeout=60)
         response.raise_for_status()
         data = response.json()
         return data["data"]["content"]
@@ -29,8 +29,8 @@ def segment(content):
         response = requests.post(
             "https://segment.jina.ai/",
             headers=HEADERS,
-            json={"content": content, "return_chunks": True}
-        )
+            json={"content": content, "return_chunks": True}, 
+        timeout=60)
         response.raise_for_status()
         data = response.json()
         return data["chunks"]
@@ -43,8 +43,8 @@ def rerank(query, documents):
         response = requests.post(
             "https://api.jina.ai/v1/rerank",
             headers=HEADERS,
-            json={"model": "jina-reranker-v2-base-multilingual", "query": query, "documents": documents}
-        )
+            json={"model": "jina-reranker-v2-base-multilingual", "query": query, "documents": documents}, 
+        timeout=60)
         response.raise_for_status()
         data = response.json()
         return data["results"]

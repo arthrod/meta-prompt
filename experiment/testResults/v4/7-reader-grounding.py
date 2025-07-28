@@ -13,7 +13,7 @@ def verify_statement(statement):
     url = "https://g.jina.ai/"
     payload = {"statement": statement}
     try:
-        response = requests.post(url, json=payload, headers=HEADER)
+        response = requests.post(url, json=payload, headers=HEADER, timeout=60)
         if response.status_code == 200:
             data = response.json()
             return data

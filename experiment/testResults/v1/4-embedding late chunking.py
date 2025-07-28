@@ -13,7 +13,7 @@ def generate_embedding(input_text, late_chunking=True):
         "late_chunking": late_chunking
     }
     try:
-        response = requests.post("https://api.jina.ai/v1/embeddings", json=payload, headers=headers)
+        response = requests.post("https://api.jina.ai/v1/embeddings", json=payload, headers=headers, timeout=60)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.HTTPError as err:

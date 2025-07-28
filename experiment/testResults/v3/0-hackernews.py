@@ -19,7 +19,7 @@ search_endpoint = "https://s.jina.ai"
 search_params = {
     "q": "site:ycombinator.com HN frontpage",
 }
-search_response = requests.get(search_endpoint, headers=headers, params=search_params)
+search_response = requests.get(search_endpoint, headers=headers, params=search_params, timeout=60)
 search_data = search_response.json()
 
 # Extract sentences from search results
@@ -40,7 +40,7 @@ embeddings_data = {
     "input": [{"text": sentence} for sentence in sentences],
 }
 
-embeddings_response = requests.post(embeddings_endpoint, json=embeddings_data, headers=headers)
+embeddings_response = requests.post(embeddings_endpoint, json=embeddings_data, headers=headers, timeout=60)
 embeddings_data = embeddings_response.json()
 
 # Extract embeddings vectors

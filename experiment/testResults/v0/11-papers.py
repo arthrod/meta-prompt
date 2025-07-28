@@ -18,7 +18,7 @@ def search_papers(query="embeddings", count=3):
         "respondWith": "json"
     }
     try:
-        response = requests.post(search_url, headers=headers, data=urlencode(params))
+        response = requests.post(search_url, headers=headers, data=urlencode(params), timeout=60)
         if response.status_code == 200:
             papers = response.json()["data"]
             console.log(f"Found {len(papers)} papers.")
@@ -32,7 +32,7 @@ def scrape_paper(url):
     reader_api = "https://r.jina.ai/"
     data = {"url": url}
     try:
-        response = requests.post(reader_api, headers=headers, json=data)
+        response = requests.post(reader_api, headers=headers, json=data, timeout=60)
         if response.status_code == 200:
             return response.json()["data"]
         else:
@@ -43,7 +43,7 @@ def scrape_paper(url):
 def segment_text(text):
     segment_api = "https://segment.jina.ai"
     try:
-        response = requests.post(segment_api, headers=headers, json={"input": [text]})
+        response = requests.post(segment_api, headers=headers, json={"input": [text]}, timeout=60)
         if response.status_code == 200:
             return response.json()["chunks"]
         else:
@@ -59,7 +59,7 @@ def generate_embeddings(texts, task_type="retrieval.passage"):
         "task": task_type
     }
     try:
-        response = requests.post(embeddings_url, headers=headers, json=data)
+        response = requests.post(embeddings_url, headers=headers, json=data, timeout=60)
         if response.status_code == 200:
             return response.json()["data"]
         else:

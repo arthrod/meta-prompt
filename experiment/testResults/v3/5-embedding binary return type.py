@@ -15,5 +15,5 @@ data = {
     "input": [{"text": "Jina"}]
 }
 
-response = requests.post(endpoint, json=data, headers=headers)
+response = requests.post(endpoint, json=data, headers=headers, timeout=60)
 print(response.json())
