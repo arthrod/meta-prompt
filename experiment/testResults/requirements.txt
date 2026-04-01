@@ -7,7 +7,7 @@ beautifulsoup4
 numpy
 umap-learn
 matplotlib
-nltk==3.8.1
+nltk==3.9.4
 dotenv
 pandas
 seaborn
